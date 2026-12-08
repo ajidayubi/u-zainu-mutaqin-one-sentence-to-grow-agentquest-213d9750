@@ -26,6 +26,12 @@ def main():
     out_path = "/output/entry.txt"
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(text)
+    # Read back what the grader will read and prove it is exactly the
+    # sentence: a silent truncation or encoding slip must fail here,
+    # never reach the judge.
+    written = open(out_path, encoding="utf-8").read()
+    assert written == text, "written entry differs from the sentence"
+    assert 1 <= len(written) <= 240
     print("wrote %d characters to %s" % (len(text), out_path))
 
 
